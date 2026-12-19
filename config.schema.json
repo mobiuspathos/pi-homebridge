@@ -1,0 +1,229 @@
+{
+  "pluginAlias": "GoogleSmartHomeSelfHosted",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "### Self-Hosted Google Smart Home ($0/month)\n\n1. Enable **Homebridge Insecure Mode** (`-I` / `HOMEBRIDGE_INSECURE=1` in Docker) and keep your Homebridge PIN set.\n2. Enter your **Google Home Developer Console Project ID**, **OAuth Username**, and **OAuth Password** below, then restart Homebridge.\n3. On your Raspberry Pi host, expose port `3842` over HTTPS (e.g., `sudo tailscale funnel --bg 3842`) — works automatically with Docker `network_mode: host`.\n4. Copy the generated **Client ID** and **Client Secret** from Homebridge Logs (or enter your own under **OAuth & Server Settings**) into Google Home Developer Console.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Google Smart Home (Self-Hosted)",
+        "required": true
+      },
+      "projectId": {
+        "title": "Google Home Project ID",
+        "type": "string",
+        "required": true,
+        "description": "Project ID from Google Home Developer Console (Cloud-to-cloud Draft project)."
+      },
+      "oauthUsername": {
+        "title": "OAuth Linking Username",
+        "type": "string",
+        "default": "admin",
+        "required": true,
+        "description": "Username you will type when linking the integration in the Google Home app."
+      },
+      "oauthPassword": {
+        "title": "OAuth Linking Password",
+        "type": "string",
+        "required": true,
+        "description": "Plain password (hashed in memory on startup) or a pre-hashed scrypt$... value."
+      },
+      "oauthClientId": {
+        "title": "OAuth Client ID (Optional)",
+        "type": "string",
+        "minLength": 8,
+        "description": "Leave blank to auto-generate and persist in <storage>/google-selfhosted/credentials.json."
+      },
+      "oauthClientSecret": {
+        "title": "OAuth Client Secret (Optional)",
+        "type": "string",
+        "minLength": 16,
+        "description": "Leave blank to auto-generate and persist in <storage>/google-selfhosted/credentials.json."
+      },
+      "host": {
+        "title": "Listen Host",
+        "type": "string",
+        "default": "127.0.0.1",
+        "description": "Keep 127.0.0.1 when using Tailscale Funnel or cloudflared on the Pi host (Docker host networking)."
+      },
+      "port": {
+        "title": "Listen Port",
+        "type": "integer",
+        "default": 3842,
+        "minimum": 1,
+        "maximum": 65535
+      },
+      "agentUserId": {
+        "title": "Google Agent User ID",
+        "type": "string",
+        "default": "homebridge-owner"
+      },
+      "serviceAccountPath": {
+        "title": "HomeGraph Service Account JSON Path (Optional)",
+        "type": "string",
+        "description": "If blank, auto-detects <storage>/google-selfhosted/service-account.json for Report State and Request Sync."
+      },
+      "twoFactorAuthPin": {
+        "title": "2FA PIN for Security Devices",
+        "type": "string",
+        "pattern": "^[0-9]{4,10}$",
+        "description": "4-10 digit PIN required to unlock locks, open garage doors, or disarm security systems."
+      },
+      "allowUnprotectedSecurityDevices": {
+        "title": "Allow Unprotected Security Devices (Not Recommended)",
+        "type": "boolean",
+        "default": false,
+        "description": "Expose locks, garage doors, and alarms even without a 2FA PIN."
+      },
+      "pin": {
+        "title": "Homebridge PIN Override (Optional)",
+        "type": "string",
+        "pattern": "^\\d{3}-\\d{2}-\\d{3}$",
+        "description": "Auto-detected from Homebridge config.json when blank (format XXX-XX-XXX)."
+      },
+      "discoveryWaitSeconds": {
+        "title": "Discovery Wait (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 0,
+        "maximum": 300,
+        "description": "Delay after Homebridge finishes launching before starting HAP discovery."
+      },
+      "discoveryTimeoutSeconds": {
+        "title": "Discovery Timeout (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 5,
+        "maximum": 300
+      },
+      "instanceAllowList": {
+        "title": "Instance Allow List (Bridge MACs)",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^([A-Fa-f0-9]{2}:){5}[A-Fa-f0-9]{2}$"
+        }
+      },
+      "instanceDenyList": {
+        "title": "Instance Deny List (Bridge MACs)",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^([A-Fa-f0-9]{2}:){5}[A-Fa-f0-9]{2}$"
+        }
+      },
+      "accessoryFilter": {
+        "title": "Accessory Name Filter (Regex)",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "accessoryFilterInverse": {
+        "title": "Invert Accessory Filter (Allow-Only)",
+        "type": "boolean",
+        "default": false
+      },
+      "roomHints": {
+        "title": "Room Hints",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "title": "Accessory Name Regex",
+              "type": "string",
+              "required": true
+            },
+            "room": {
+              "title": "Google Home Room Name",
+              "type": "string",
+              "required": true
+            }
+          }
+        }
+      },
+      "forceFahrenheit": {
+        "title": "Force Degrees Fahrenheit",
+        "type": "boolean",
+        "default": false
+      },
+      "showHeaterCoolerAsACUnit": {
+        "title": "Expose HeaterCooler as AC_UNIT",
+        "type": "boolean",
+        "default": true
+      },
+      "debug": {
+        "title": "Enable Debug Logging",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "layout": [
+    "name",
+    "projectId",
+    "oauthUsername",
+    {
+      "key": "oauthPassword",
+      "type": "password"
+    },
+    {
+      "type": "fieldset",
+      "title": "OAuth & Server Settings",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "oauthClientId",
+        {
+          "key": "oauthClientSecret",
+          "type": "password"
+        },
+        "host",
+        "port",
+        "agentUserId",
+        "serviceAccountPath"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "Security (2FA PIN)",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "twoFactorAuthPin",
+        "allowUnprotectedSecurityDevices"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "Device Filtering & Room Hints",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "instanceAllowList",
+        "instanceDenyList",
+        "accessoryFilter",
+        "accessoryFilterInverse",
+        "roomHints"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "Advanced Settings",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "pin",
+        "discoveryWaitSeconds",
+        "discoveryTimeoutSeconds",
+        "forceFahrenheit",
+        "showHeaterCoolerAsACUnit",
+        "debug"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3842,
+    "dataDir": "./data"
+  },
+  "homebridge": {
+    "pin": "031-45-154",
+    "discoveryWaitSeconds": 60,
+    "discoveryTimeoutSeconds": 30,
+    "syncWaitTimeoutMs": 10000,
+    "debug": false
+  },
+  "google": {
+    "projectId": "your-google-home-project-id",
+    "agentUserId": "homebridge-owner"
+  },
+  "oauth": {
+    "clientId": "replace-with-random-client-id",
+    "clientSecret": "replace-with-random-client-secret-value",
+    "username": "admin",
+    "passwordHash": "scrypt$00000000000000000000000000000000$00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "accessTokenTtlSeconds": 3600
+  },
+  "homegraph": {
+    "serviceAccountPath": "./service-account.json",
+    "reportStateDebounceMs": 500,
+    "requestSyncDebounceMs": 5000
+  },
+  "security": {
+    "twoFactorAuthPin": "4829",
+    "allowUnprotectedSecurityDevices": false
+  },
+  "filters": {
+    "accessoryFilter": ["^Debug ", "^Dummy "],
+    "accessoryFilterInverse": false
+  },
+  "options": {
+    "forceFahrenheit": false,
+    "showHeaterCoolerAsACUnit": true,
+    "roomHints": {
+      "living room": "Living Room",
+      "bedroom": "Bedroom",
+      "kitchen": "Kitchen"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Optional alternative to Tailscale Funnel if you already have a domain on Cloudflare.
+# Copy to ~/.cloudflared/config.yml (or /etc/cloudflared/config.yml) and fill in your values.
+#
+# Quick setup:
+#   cloudflared tunnel login
+#   cloudflared tunnel create pi-homebridge-google
+#   cloudflared tunnel route dns pi-homebridge-google homebridge-google.example.com
+#   sudo cloudflared service install
+
+tunnel: <YOUR-TUNNEL-UUID>
+credentials-file: /home/pi/.cloudflared/<YOUR-TUNNEL-UUID>.json
+
+ingress:
+  - hostname: homebridge-google.example.com
+    service: http://127.0.0.1:3842
+    originRequest:
+      noTLSVerify: false
+  - service: http_status:404

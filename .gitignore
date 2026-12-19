@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+config.json
+service-account.json
+.env
+*.log
+.DS_Store

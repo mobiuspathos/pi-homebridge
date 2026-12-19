@@ -1,0 +1,25 @@
+[Unit]
+Description=Self-hosted Google Smart Home bridge for Homebridge
+After=network-online.target homebridge.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__SERVICE_USER__
+WorkingDirectory=__INSTALL_DIR__
+Environment=NODE_ENV=production
+Environment=CONFIG_PATH=__INSTALL_DIR__/config.json
+ExecStart=__NODE_BIN__ __INSTALL_DIR__/dist/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__INSTALL_DIR__/data
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pi-homebridge-google
+
+[Install]
+WantedBy=multi-user.target

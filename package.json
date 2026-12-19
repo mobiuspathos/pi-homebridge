@@ -1,0 +1,48 @@
+{
+  "name": "homebridge-google-selfhosted",
+  "displayName": "Google Smart Home (Self-Hosted)",
+  "version": "1.0.0",
+  "description": "Self-hosted Google Smart Home Cloud-to-Cloud plugin and standalone bridge for Homebridge on Raspberry Pi",
+  "type": "module",
+  "main": "dist/plugin.js",
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "google-home",
+    "google-smarthome",
+    "gemini"
+  ],
+  "files": [
+    "dist",
+    "config.schema.json",
+    "assets/app-icon-144.png",
+    "README.md"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "init-config": "node dist/cli.js init-config",
+    "hash-password": "node dist/cli.js hash-password",
+    "doctor": "node dist/cli.js doctor",
+    "list-devices": "node dist/cli.js list-devices",
+    "request-sync": "node dist/cli.js request-sync"
+  },
+  "dependencies": {
+    "@homebridge/hap-client": "^5.6.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.0"
+  }
+}
